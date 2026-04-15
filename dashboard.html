@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaitlistWin — My Action Plan</title>
+  <meta name="description" content="Your personalized college waitlist action plan with live chance tracking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Waitlist<span>Win</span></a>
+    <div class="nav-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>My Action Plan</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="assess.html">← Redo Assessment</a></li>
+      <li><a href="loci.html" class="btn btn-primary btn-sm">Build LOCI →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="dashboard-wrap">
+
+  <!-- ── Dashboard Header ── -->
+  <div class="dashboard-top">
+    <div class="container">
+      <div id="dashboard-greeting" class="dashboard-greeting"></div>
+      <div id="dashboard-school-name" class="dashboard-school-name">Your Dashboard</div>
+      <div id="dashboard-status-line" class="dashboard-status-line">Loading your action plan…</div>
+
+      <!-- School tabs (shown if multiple schools) -->
+      <div id="school-tabs" class="school-tabs"></div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top: 2rem;">
+
+    <!-- ── Chance Hero Row ── -->
+    <div class="chance-hero">
+
+      <!-- Gauge card -->
+      <div class="card card-elevated chance-meter-card">
+        <h3>Your Waitlist Chance</h3>
+        <div class="gauge-wrap" style="display:flex;flex-direction:column;align-items:center;">
+          <svg id="gauge-svg" class="gauge-svg" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" aria-label="Chance gauge"></svg>
+          <div class="gauge-center">
+            <div id="gauge-current" class="gauge-current">—</div>
+            <div class="gauge-current-label">Current Estimate</div>
+            <div id="gauge-potential" class="gauge-potential">Potential: —</div>
+            <div id="gauge-base" class="gauge-base">Historical base rate: —</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boost summary card -->
+      <div class="card boost-card">
+        <h3>Your Progress</h3>
+        <div class="boost-stat-row">
+          <span class="boost-stat-label">Bonus earned</span>
+          <span id="boost-label" class="boost-stat-value">+0%</span>
+        </div>
+        <div class="progress-bar" style="margin-bottom:8px;">
+          <div id="boost-progress" class="progress-fill" style="width:0%;"></div>
+        </div>
+        <div id="boost-count" style="font-size:0.8rem;color:#64748B;margin-bottom:12px;">0 of 0 actions completed</div>
+        <div id="boost-encouragement" class="boost-encouragement">
+          Start with the LOCI — it's the single highest-impact action you can take today.
+        </div>
+
+        <div style="margin-top:20px;">
+          <a href="loci.html" class="btn btn-primary" style="width:100%;justify-content:center;">
+            ✉️ &nbsp;Open LOCI Builder →
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Action Checklist ── -->
+    <div style="margin-top: 2.5rem;">
+      <div class="section-heading">Your Action Checklist</div>
+      <div class="section-sub">Sorted by impact. Check each off as you complete it — your chance meter updates live.</div>
+      <div id="action-list" class="action-list">
+        <!-- Rendered by dashboard.js -->
+        <div class="empty-state">
+          <div class="empty-icon">⏳</div>
+          <h3>Loading actions…</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Opportunities ── -->
+    <div style="margin-top: 3rem;">
+      <div class="section-heading">Opportunities for <span id="major-label">Your Major</span></div>
+      <div class="section-sub">Real links to internships, competitions, volunteer programs, and projects that top admissions officers look for.</div>
+      <div id="no-opportunities" class="alert alert-warning" style="display:none;margin-bottom:16px;">
+        <span>⚠️</span>
+        <span>We don't have major-specific opportunities for your field yet. Use the checklist above to guide your search.</span>
+      </div>
+      <div id="opportunities-grid" class="opportunities-grid">
+        <!-- Rendered by dashboard.js -->
+      </div>
+    </div>
+
+    <!-- ── Tips Section ── -->
+    <div style="margin-top:3rem;padding:2rem;background:#F8FAFC;border-radius:16px;border:1px solid #E2E8F0;">
+      <h3 style="font-size:1.2rem;font-weight:700;color:#1E293B;margin-bottom:1rem;">Expert Admissions Tips</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;">
+        <div style="background:#fff;border-radius:10px;padding:1rem;border:1px solid #E2E8F0;">
+          <div style="font-weight:700;margin-bottom:6px;color:#1E293B;">✉️ LOCI Best Practices</div>
+          <ul style="font-size:0.85rem;color:#475569;padding-left:1rem;line-height:1.7;">
+            <li>Keep it to one page maximum</li>
+            <li>Mention specific professors, programs, or clubs</li>
+            <li>Report at least one new achievement since applying</li>
+            <li>State it's your #1 choice if that's true</li>
+            <li>Send within 2–3 weeks of notification</li>
+          </ul>
+        </div>
+        <div style="background:#fff;border-radius:10px;padding:1rem;border:1px solid #E2E8F0;">
+          <div style="font-weight:700;margin-bottom:6px;color:#1E293B;">🎯 What Moves the Needle</div>
+          <ul style="font-size:0.85rem;color:#475569;padding-left:1rem;line-height:1.7;">
+            <li>New awards, honors, or recognitions</li>
+            <li>Completed projects in your intended major</li>
+            <li>Internships or research positions secured</li>
+            <li>Improved test scores (if below median)</li>
+            <li>Strong additional recommendation letter</li>
+          </ul>
+        </div>
+        <div style="background:#fff;border-radius:10px;padding:1rem;border:1px solid #E2E8F0;">
+          <div style="font-weight:700;margin-bottom:6px;color:#1E293B;">🚫 What to Avoid</div>
+          <ul style="font-size:0.85rem;color:#475569;padding-left:1rem;line-height:1.7;">
+            <li>Sending generic, copy-paste letters</li>
+            <li>Contacting admissions via personal connections</li>
+            <li>Submitting too many updates (1–2 max)</li>
+            <li>Ignoring the school's waitlist policies</li>
+            <li>Missing the enrollment deadline at your backup</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Reset ── -->
+    <div style="text-align:center;margin-top:3rem;padding-bottom:2rem;">
+      <p style="font-size:0.85rem;color:#94A3B8;margin-bottom:8px;">Adding another school or need to update your profile?</p>
+      <a href="assess.html" class="btn btn-ghost btn-sm">← Redo Assessment</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

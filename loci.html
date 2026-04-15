@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaitlistWin — LOCI Letter Builder</title>
+  <meta name="description" content="Build a compelling Letter of Continued Interest (LOCI) to strengthen your college waitlist application.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Waitlist<span>Win</span></a>
+    <div class="nav-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="dashboard.html">Dashboard</a>
+      <span>›</span>
+      <span>LOCI Builder</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="dashboard.html" class="btn btn-ghost btn-sm">← Back to Dashboard</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="loci-wrap">
+  <div class="loci-container">
+
+    <!-- Header -->
+    <div style="margin-bottom:1.5rem;">
+      <h1 style="font-size:1.875rem;font-weight:800;color:#0F172A;margin-bottom:0.4rem;">LOCI Letter Builder</h1>
+      <p style="color:#64748B;font-size:1rem;">Fill in the fields on the left — your letter updates in real time on the right. Copy or download when ready.</p>
+    </div>
+
+    <div class="loci-layout">
+
+      <!-- ── Left: Form ── -->
+      <div class="loci-form-card">
+        <h2>Letter Details</h2>
+        <div class="loci-fields">
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label for="loci-school">School Name</label>
+              <input type="text" id="loci-school" class="form-input" placeholder="Brown University">
+            </div>
+            <div class="form-group">
+              <label for="loci-year">Class Year</label>
+              <input type="number" id="loci-year" class="form-input" placeholder="2029" min="2024" max="2040">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loci-name">Your Full Name</label>
+            <input type="text" id="loci-name" class="form-input" placeholder="Jane Smith">
+          </div>
+
+          <div class="form-group">
+            <label for="loci-major">Intended Major</label>
+            <input type="text" id="loci-major" class="form-input" placeholder="Computer Science">
+          </div>
+
+          <div class="form-group">
+            <label for="loci-achievements">
+              New Achievements Since Applying
+              <span id="char-ach" style="font-weight:400;color:#94A3B8;font-size:0.75rem;margin-left:4px;">0 chars</span>
+            </label>
+            <textarea
+              id="loci-achievements"
+              class="form-textarea"
+              style="min-height:110px;"
+              placeholder="e.g., I received a first-place award at the Regional Science Fair in March. I also completed an independent project on machine learning fairness, which I would be happy to share with you..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="loci-why">
+              Why This School Specifically?
+              <span id="char-why" style="font-weight:400;color:#94A3B8;font-size:0.75rem;margin-left:4px;">0 chars</span>
+            </label>
+            <textarea
+              id="loci-why"
+              class="form-textarea"
+              style="min-height:110px;"
+              placeholder="e.g., Professor Kim's research on distributed systems aligns directly with my senior project. Brown's Open Curriculum would allow me to combine CS and cognitive science in a way no other school offers..."
+            ></textarea>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="loci-top-choice">
+            <span>
+              <strong>This school is my absolute first choice.</strong>
+              <br><span style="font-size:0.85rem;color:#64748B;">Checking this adds a strong commitment paragraph. Only check if it's genuinely true.</span>
+            </span>
+          </label>
+
+          <div class="form-group">
+            <label for="loci-custom">Additional Paragraph <span class="optional">(optional)</span></label>
+            <textarea
+              id="loci-custom"
+              class="form-textarea"
+              placeholder="Any additional context, personal statement, or closing thoughts you'd like to add..."
+            ></textarea>
+          </div>
+
+        </div>
+
+        <!-- LOCI Tips -->
+        <div class="loci-tips mt-6">
+          <h4>Expert LOCI Tips</h4>
+          <ul>
+            <li><strong>Keep it to one page.</strong> Admissions officers read dozens of these. Brevity is respect.</li>
+            <li><strong>Be specific about why this school.</strong> Name a professor, program, club, or research opportunity you'd pursue.</li>
+            <li><strong>Lead with new achievements.</strong> The committee already read your original application — give them something new.</li>
+            <li><strong>Only state it's your #1 choice if it's true.</strong> Officers know when students are being strategic vs. genuine.</li>
+            <li><strong>Send within 2–3 weeks</strong> of receiving your waitlist notification.</li>
+            <li><strong>Follow the school's policy.</strong> Some schools accept additional materials; others prefer a single LOCI via the portal.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- ── Right: Preview ── -->
+      <div class="loci-preview-card">
+        <h2>Live Preview</h2>
+
+        <div id="preview-letter" class="preview-letter">
+          Your letter will appear here as you type…
+        </div>
+
+        <div class="loci-actions">
+          <button type="button" id="btn-copy" class="btn btn-primary">
+            📋 &nbsp;Copy to Clipboard
+          </button>
+          <button type="button" id="btn-download" class="btn btn-secondary">
+            ⬇ &nbsp;Download .txt
+          </button>
+          <span id="copy-confirm" class="copy-confirm">
+            ✅ Copied!
+          </span>
+        </div>
+
+        <div style="margin-top:1.5rem;padding:1rem;background:#F1F5F9;border-radius:10px;font-size:0.8rem;color:#64748B;line-height:1.6;">
+          <strong style="color:#334155;">After generating your letter:</strong> Copy it into the school's applicant portal, your email client, or paste it into a Word doc and format before sending. Always proofread and personalize before submission.
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Back to dashboard -->
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="dashboard.html" class="btn btn-ghost">← Back to My Action Plan</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/loci.js"></script>
+</body>
+</html>

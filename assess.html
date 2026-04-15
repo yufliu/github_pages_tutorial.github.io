@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaitlistWin — Build My Action Plan</title>
+  <meta name="description" content="Tell us about your situation and we'll build you a personalized waitlist action plan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Waitlist<span>Win</span></a>
+    <div class="nav-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Build My Plan</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Main Content ── -->
+<div class="assess-wrap">
+  <div class="assess-container">
+
+    <!-- Header -->
+    <div class="assess-header">
+      <h1 class="assess-title">Build Your Action Plan</h1>
+      <p class="assess-subtitle">Answer a few quick questions — we'll generate your personalized roadmap.</p>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step-dot active" data-step="1">
+        <div class="step-dot-circle">1</div>
+        <div class="step-dot-label">Schools</div>
+      </div>
+      <div class="step-connector" id="conn-1"></div>
+      <div class="step-dot" data-step="2">
+        <div class="step-dot-circle">2</div>
+        <div class="step-dot-label">Profile</div>
+      </div>
+      <div class="step-connector" id="conn-2"></div>
+      <div class="step-dot" data-step="3">
+        <div class="step-dot-circle">3</div>
+        <div class="step-dot-label">Details</div>
+      </div>
+    </div>
+
+    <!-- ── Step 1: Schools ── -->
+    <div class="step-panel active" id="step-1">
+      <div class="step-panel-title">Which schools are you targeting?</div>
+      <div class="form-card">
+
+        <div class="form-group">
+          <label for="school-input">School Name</label>
+          <div class="school-input-wrap">
+            <input
+              type="text"
+              id="school-input"
+              class="form-input"
+              placeholder="e.g., Brown, MIT, UCLA…"
+              list="school-datalist"
+              autocomplete="off"
+            >
+            <datalist id="school-datalist"></datalist>
+            <button type="button" id="add-school-btn" class="btn btn-primary">Add</button>
+          </div>
+          <div style="font-size:0.78rem;color:#94A3B8;margin-top:4px;">Type and select from suggestions, or enter any school name.</div>
+          <span id="school-error" class="form-error"></span>
+        </div>
+
+        <!-- School Tags -->
+        <div id="school-tags" class="school-tags"></div>
+
+        <!-- Primary School -->
+        <div id="primary-school-wrap" class="primary-school-select" style="display:none;">
+          <div class="form-group">
+            <label for="primary-school">Which school is your top priority?</label>
+            <select id="primary-school" class="form-select">
+              <option value="">— Select —</option>
+            </select>
+            <span id="primary-error" class="form-error"></span>
+          </div>
+        </div>
+
+        <div class="alert alert-info" style="margin-top:0;">
+          <span>💡</span>
+          <span>You can add multiple schools. Each will get its own action plan and chance estimate.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Step 2: Profile ── -->
+    <div class="step-panel" id="step-2">
+      <div class="step-panel-title">Tell us about yourself</div>
+      <div class="form-card">
+
+        <div class="form-group">
+          <label for="student-name">Your Name</label>
+          <input type="text" id="student-name" class="form-input" placeholder="First Last">
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="major-select">Intended Major</label>
+          <select id="major-select" class="form-select">
+            <option value="">— Select your major —</option>
+          </select>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="gpa-test-grid">
+          <div class="form-group">
+            <label for="gpa-input">GPA <span class="optional">(optional)</span></label>
+            <input type="number" id="gpa-input" class="form-input" placeholder="3.8" min="0" max="4.0" step="0.01">
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="sat-input">SAT Score <span class="optional">(optional)</span></label>
+            <input type="number" id="sat-input" class="form-input" placeholder="1480" min="400" max="1600">
+          </div>
+          <div class="form-group">
+            <label for="act-input">ACT Score <span class="optional">(optional)</span></label>
+            <input type="number" id="act-input" class="form-input" placeholder="32" min="1" max="36">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="activities-input">Current Extracurriculars &amp; Activities <span class="optional">(optional)</span></label>
+          <textarea id="activities-input" class="form-textarea" placeholder="e.g., Robotics club captain, volunteer at local food bank, varsity swim team..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Step 3: Application Details ── -->
+    <div class="step-panel" id="step-3">
+      <div class="step-panel-title">Application details</div>
+      <div class="form-card">
+
+        <div class="form-group">
+          <label for="app-type">Application Round</label>
+          <select id="app-type" class="form-select">
+            <option value="">— Select —</option>
+            <option value="ea">Early Action</option>
+            <option value="ed">Early Decision</option>
+            <option value="rd">Regular Decision</option>
+            <option value="rea">Restrictive Early Action</option>
+            <option value="not-applied">Haven't applied yet</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notification-date">Waitlist / Notification Date <span class="optional">(optional)</span></label>
+          <input type="date" id="notification-date" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label for="notes-input">Anything else we should know? <span class="optional">(optional)</span></label>
+          <textarea id="notes-input" class="form-textarea" placeholder="e.g., I plan to retake the SAT in May. I recently won a regional science competition..."></textarea>
+        </div>
+
+        <div class="alert alert-info">
+          <span>🔒</span>
+          <span>All your information stays on your device. Nothing is sent to a server.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Step Navigation -->
+    <div class="step-nav">
+      <button type="button" id="btn-back" class="btn btn-ghost" disabled>← Back</button>
+      <span id="step-counter" class="step-counter">Step 1 of 3</span>
+      <button type="button" id="btn-next" class="btn btn-secondary">Next →</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/assess.js"></script>
+</body>
+</html>
