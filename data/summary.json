@@ -1,0 +1,40 @@
+{
+  "generated_at": "2025-10-01T06:00:00Z",
+  "portfolio": {
+    "owned": {
+      "ytd_revenue": 56550,
+      "avg_occupancy": 0.83,
+      "avg_adr": 183,
+      "avg_revpar": 152,
+      "property_count": 2
+    },
+    "managed": {
+      "ytd_revenue": 65390,
+      "management_fees_earned": 11814,
+      "avg_occupancy": 0.76,
+      "avg_adr": 214,
+      "avg_revpar": 163,
+      "property_count": 2
+    }
+  },
+  "by_property": [
+    {"property_id":"beach-house-sd",    "bucket":"owned",   "ytd_revenue":47180,"avg_occupancy":0.85,"adr":193,"revpar":164},
+    {"property_id":"downtown-la-loft",  "bucket":"owned",   "ytd_revenue":23370,"avg_occupancy":0.84,"adr":86, "revpar":72},
+    {"property_id":"palm-springs-villa","bucket":"managed", "ytd_revenue":52820,"avg_occupancy":0.65,"adr":263,"revpar":171},
+    {"property_id":"scottsdale-casita", "bucket":"managed", "ytd_revenue":33470,"avg_occupancy":0.80,"adr":142,"revpar":114}
+  ],
+  "monthly_totals": [
+    {"year":2024,"month":10,"owned_revenue":6282, "managed_revenue":8895},
+    {"year":2024,"month":11,"owned_revenue":5940, "managed_revenue":8560},
+    {"year":2024,"month":12,"owned_revenue":7800, "managed_revenue":11100},
+    {"year":2025,"month":1, "owned_revenue":5760, "managed_revenue":10500},
+    {"year":2025,"month":2, "owned_revenue":5870, "managed_revenue":10880},
+    {"year":2025,"month":3, "owned_revenue":7140, "managed_revenue":12480},
+    {"year":2025,"month":4, "owned_revenue":7500, "managed_revenue":9750},
+    {"year":2025,"month":5, "owned_revenue":7800, "managed_revenue":8400},
+    {"year":2025,"month":6, "owned_revenue":9180, "managed_revenue":7700},
+    {"year":2025,"month":7, "owned_revenue":10050,"managed_revenue":8120},
+    {"year":2025,"month":8, "owned_revenue":9700, "managed_revenue":8540},
+    {"year":2025,"month":9, "owned_revenue":7000, "managed_revenue":8920}
+  ]
+}

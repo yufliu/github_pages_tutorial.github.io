@@ -1,0 +1,23 @@
+{
+  "_comment": "Map each Beds24 property ID to bucket and (for managed) fee/owner info. Replace keys with your actual Beds24 propId values.",
+  "1001": {
+    "bucket": "owned",
+    "management_fee_pct": null,
+    "owner_name": null
+  },
+  "1002": {
+    "bucket": "owned",
+    "management_fee_pct": null,
+    "owner_name": null
+  },
+  "1003": {
+    "bucket": "managed",
+    "management_fee_pct": 0.20,
+    "owner_name": "Johnson Family"
+  },
+  "1004": {
+    "bucket": "managed",
+    "management_fee_pct": 0.18,
+    "owner_name": "Rivera LLC"
+  }
+}

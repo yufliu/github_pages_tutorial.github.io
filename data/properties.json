@@ -1,0 +1,61 @@
+{
+  "generated_at": "2025-10-01T06:00:00Z",
+  "properties": [
+    {
+      "property_id": "beach-house-sd",
+      "beds24_prop_id": "1001",
+      "property_name": "Beach House San Diego",
+      "bucket": "owned",
+      "city": "San Diego",
+      "state": "CA",
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "max_guests": 6,
+      "active": true,
+      "management_fee_pct": null,
+      "owner_name": null
+    },
+    {
+      "property_id": "downtown-la-loft",
+      "beds24_prop_id": "1002",
+      "property_name": "Downtown LA Loft",
+      "bucket": "owned",
+      "city": "Los Angeles",
+      "state": "CA",
+      "bedrooms": 1,
+      "bathrooms": 1.0,
+      "max_guests": 2,
+      "active": true,
+      "management_fee_pct": null,
+      "owner_name": null
+    },
+    {
+      "property_id": "palm-springs-villa",
+      "beds24_prop_id": "1003",
+      "property_name": "Palm Springs Villa",
+      "bucket": "managed",
+      "city": "Palm Springs",
+      "state": "CA",
+      "bedrooms": 4,
+      "bathrooms": 3.0,
+      "max_guests": 8,
+      "active": true,
+      "management_fee_pct": 0.20,
+      "owner_name": "Johnson Family"
+    },
+    {
+      "property_id": "scottsdale-casita",
+      "beds24_prop_id": "1004",
+      "property_name": "Scottsdale Casita",
+      "bucket": "managed",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "bedrooms": 2,
+      "bathrooms": 2.0,
+      "max_guests": 4,
+      "active": true,
+      "management_fee_pct": 0.18,
+      "owner_name": "Rivera LLC"
+    }
+  ]
+}

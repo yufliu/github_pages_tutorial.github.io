@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title | default: site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/dashboard.css' | relative_url }}">
+</head>
+<body>
+  {{ content }}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="{{ '/assets/js/metrics.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/charts.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/dashboard.js' | relative_url }}"></script>
+</body>
+</html>

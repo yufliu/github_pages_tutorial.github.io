@@ -1,0 +1,128 @@
+---
+layout: default
+title: Airbnb Portfolio Tracker
+---
+
+<div class="app">
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="app-title">Airbnb Portfolio Tracker</h1>
+      <div class="header-controls">
+        <div class="filter-group">
+          <label for="year-select">Year</label>
+          <select id="year-select"></select>
+        </div>
+        <div class="filter-group">
+          <label for="period-select">Period</label>
+          <select id="period-select">
+            <option value="12">Rolling 12M</option>
+            <option value="ytd">Year to Date</option>
+            <option value="3">Last 3 Months</option>
+            <option value="1">Last Month</option>
+          </select>
+        </div>
+        <div id="last-updated" class="last-updated"></div>
+      </div>
+    </div>
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="portfolio">Portfolio</button>
+      <button class="tab-btn" data-tab="owned">My Properties</button>
+      <button class="tab-btn" data-tab="managed">Managed Properties</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+
+    <!-- PORTFOLIO TAB -->
+    <div id="tab-portfolio" class="tab-pane active">
+      <section class="kpi-grid" id="portfolio-kpis"></section>
+      <section class="charts-row">
+        <div class="chart-card chart-card--wide">
+          <h3 class="chart-title">Revenue Trend — Owned vs Managed</h3>
+          <canvas id="chart-revenue-trend"></canvas>
+        </div>
+      </section>
+      <section class="charts-row">
+        <div class="chart-card">
+          <h3 class="chart-title">Occupancy by Property</h3>
+          <canvas id="chart-occupancy"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-title">ADR by Property</h3>
+          <canvas id="chart-adr"></canvas>
+        </div>
+      </section>
+      <section class="charts-row">
+        <div class="chart-card chart-card--wide">
+          <h3 class="chart-title">RevPAR Bubble Chart (ADR vs Occupancy)</h3>
+          <canvas id="chart-revpar-bubble"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- OWNED TAB -->
+    <div id="tab-owned" class="tab-pane">
+      <section class="kpi-grid" id="owned-kpis"></section>
+      <section class="table-section">
+        <h3 class="section-title">My Properties — YTD Performance</h3>
+        <div class="table-wrap">
+          <table id="table-owned" class="data-table">
+            <thead>
+              <tr>
+                <th data-sort="property_name">Property</th>
+                <th data-sort="occupancy_rate">Occupancy</th>
+                <th data-sort="adr">ADR</th>
+                <th data-sort="revpar">RevPAR</th>
+                <th data-sort="total_gross_revenue">Gross Revenue</th>
+                <th data-sort="net_payout">Net Payout</th>
+                <th data-sort="avg_star_rating">Rating</th>
+                <th data-sort="total_bookings">Bookings</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- MANAGED TAB -->
+    <div id="tab-managed" class="tab-pane">
+      <section class="kpi-grid" id="managed-kpis"></section>
+      <section class="table-section">
+        <h3 class="section-title">Managed Properties — YTD Performance</h3>
+        <div class="table-wrap">
+          <table id="table-managed" class="data-table">
+            <thead>
+              <tr>
+                <th data-sort="property_name">Property</th>
+                <th data-sort="owner_name">Owner</th>
+                <th data-sort="occupancy_rate">Occupancy</th>
+                <th data-sort="adr">ADR</th>
+                <th data-sort="revpar">RevPAR</th>
+                <th data-sort="total_gross_revenue">Gross Revenue</th>
+                <th data-sort="net_payout">Owner Payout</th>
+                <th data-sort="management_fee_earned">Mgmt Fee Earned</th>
+                <th data-sort="avg_star_rating">Rating</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Property detail modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <canvas id="chart-modal-revenue"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
